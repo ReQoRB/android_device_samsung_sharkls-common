@@ -1,5 +1,5 @@
 
-TARGET_OTA_ASSERT_DEVICE := j3xnlte,j3xnltexx,j2xlte,j2xltedd,j3xlte
+TARGET_OTA_ASSERT_DEVICE := j3x3g,SM-J320H
 
 PLATFORM_PATH := device/samsung/sharkls-common
 
@@ -23,12 +23,12 @@ BOARD_USE_EMMC := true
 
 DEVICE_RESOLUTION := 720x1280
 
-TARGET_BOOTLOADER_BOARD_NAME := SC9830I
+TARGET_BOOTLOADER_BOARD_NAME := SC8830
 
 # Include path
 TARGET_SPECIFIC_HEADER_PATH := $(PLATFORM_PATH)/include
 
-TARGET_KERNEL_SOURCE := kernel/samsung/sharkls
+TARGET_KERNEL_SOURCE := kernel/samsung/j3x3g
 TARGET_KERNEL_HAVE_EXFAT := true
 TARGET_KERNEL_HAVE_NTFS := true
 NEED_KERNEL_MODULE_ROOT := true
@@ -81,7 +81,6 @@ TARGET_BOOTANIMATION_TEXTURE_CACHE := true
 BOARD_PROVIDES_LIBRIL := true
 BOARD_PROVIDES_RILD := true
 USE_BOOT_AT_DIAG := true
-BOARD_RIL_CLASS := ../../../$(PLATFORM_PATH)/ril/java/
 
 # lights
 TARGET_PROVIDES_LIBLIGHT := true
@@ -222,7 +221,6 @@ WIFI_DRIVER_MODULE_PATH     := "/system/lib/modules/sprdwl.ko"
 WIFI_DRIVER_MODULE_NAME     := "sprdwl"
 
 # FM
-BOARD_HAVE_SPRD_FM := true
 
 # Include an expanded selection of fonts
 EXTENDED_FONT_FOOTPRINT := true

@@ -1,38 +1,18 @@
 #
 # Copyright (C) 2016 The CyanogenMod Project
 # Copyright (C) 2018 The LineageOS Project
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#      http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+# Copyright (C) 2026 ReQo (SM-J320H / j3x3g clean common platform)
 #
 
 LOCAL_PATH := device/samsung/sharkls-common
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 
-# The gps config appropriate for this device
-$(call inherit-product, device/common/gps/gps_eu_supl.mk)
-
-# Overlays
+# Common overlays
 PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
-# Sprd proprietaries drm libomx
+# SPRD DRM & OMX proprietaries
 $(call inherit-product, vendor/sprd/proprietaries/proprietaries-scx35l.mk)
-
-# init services
-$(call inherit-product, $(LOCAL_PATH)/init/init_rc.mk)
-
-# gps
-$(call inherit-product, $(LOCAL_PATH)/gps/device-gps.mk)
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -59,14 +39,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:system/etc/permissions/android.hardware.bluetooth_le.xml \
     frameworks/native/data/etc/android.software.midi.xml:system/etc/permissions/android.software.midi.xml
 
-# Audio configuration
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/audio/audio_hw.xml:system/etc/audio_hw.xml \
-    $(LOCAL_PATH)/configs/audio/audio_para:system/etc/audio_para \
-    $(LOCAL_PATH)/configs/audio/audio_policy.conf:system/etc/audio_policy.conf \
-    $(LOCAL_PATH)/configs/audio/codec_pga.xml:system/etc/codec_pga.xml \
-    $(LOCAL_PATH)/configs/audio/tiny_hw.xml:system/etc/tiny_hw.xml
-
 # BT configuration
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/bluetooth/iop_bt.db:system/etc/bluetooth/iop_bt.db \
@@ -92,13 +64,13 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/Synaptics_RMI4_TouchPad_Sensor.idc:system/usr/idc/Synaptics_RMI4_TouchPad_Sensor.idc \
     $(LOCAL_PATH)/keylayout/Synaptics_HID_TouchPad.idc:system/usr/idc/Synaptics_HID_TouchPad.idc
 
-# Device uses high-density artwork where available
+# High-density artwork
 PRODUCT_AAPT_CONFIG := normal hdpi xhdpi
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
 
-# Set default USB interface
+# Default USB interface
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
-persist.sys.usb.config=mtp,adb
+    persist.sys.usb.config=mtp,adb
 
 # TinyAlsa utils
 PRODUCT_PACKAGES += \
@@ -112,32 +84,37 @@ PRODUCT_PACKAGES += \
     libstlport \
     libboringssl-compat
 
-# MDNIE
+# MDNIE & Samsung helpers
 PRODUCT_PACKAGES += \
-    AdvancedDisplay
-
-# Samsung
-PRODUCT_PACKAGES += \
+    AdvancedDisplay \
     SamsungServiceMode \
     Torch
 
 # Filesystem
 PRODUCT_PACKAGES += \
-    fsck.f2fs
+    fsck.f2fs \
+    e2fsck \
+    blkid \
+    resize2fs
 
-# Live Wallpapers
+# Live Wallpapers & Misc
 PRODUCT_PACKAGES += \
     LiveWallpapers \
     LiveWallpapersPicker \
     VisualizationWallpapers \
-    librs_jni
-
-# Misc
-PRODUCT_PACKAGES += \
+    librs_jni \
     libxml2 \
-    Stk
+    Stk \
+    libexif \
+    libexifa \
+    libjpega \
+    libkeyutils \
+    libdmverity_hashgen \
+    dm_verity_hash \
+    Snap \
+    charger_res_images
 
-# SeLinux
+# SELinux
 PRODUCT_PACKAGES += \
     file_contexts \
     property_contexts \
@@ -157,82 +134,12 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wpa_supplicant/wpa_supplicant_overlay.conf:system/etc/wifi/wpa_supplicant_overlay.conf \
     $(LOCAL_PATH)/configs/wpa_supplicant/p2p_supplicant_overlay.conf:system/etc/wifi/p2p_supplicant_overlay.conf
 
-# Usb accessory
+# USB accessory & secondary audio HALs
 PRODUCT_PACKAGES += \
-    com.android.future.usb.accessory
-
-# Misc other modules
-PRODUCT_PACKAGES += \
+    com.android.future.usb.accessory \
     audio.a2dp.default \
     audio.usb.default \
     audio.r_submix.default
-
-# Ramdisk
-PRODUCT_PACKAGES += \
-    fstab.sc8830 \
-    init.board.rc \
-    init.recovery.board.rc \
-    init.cali.rc \
-    init.j3xnlte.rc \
-    init.j3xnlte_base.rc \
-    init.sc8830.rc \
-    init.sc8830.usb.rc \
-    init.sc8830_ss.rc \
-    init.wifi.rc \
-    ueventd.sc8830.rc \
-    sswap \
-    bgcompact \
-    ffu
-
-# e2fsprog
-PRODUCT_PACKAGES += \
-    e2fsck \
-    blkid \
-    resize2fs
-
-# strongSwan
-PRODUCT_PACKAGES += \
-    charon \
-    libcharon \
-    libhydra \
-    libstrongswan
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/strongswan/strongswan.conf:system/etc/strongswan.conf
-
-# libexifa, libjpega, libexif
-PRODUCT_PACKAGES += \
-    libexif \
-    libexifa \
-    libjpega 
-
-# KeyUtils
-PRODUCT_PACKAGES += \
-    libkeyutils
-    
-#libdmverity_hashgen
-PRODUCT_PACKAGES += \
-    libdmverity_hashgen  
- 
-# dm_verity_hash
-PRODUCT_PACKAGES += \
-    dm_verity_hash
-
-# Camera
-PRODUCT_PACKAGES += \
-    Snap
-
-#FM
-PRODUCT_PACKAGES += \
-    FMRadio \
-    libfmjni \
-    libfmcust
-
-PRODUCT_PACKAGES += \
-    charger_res_images
-
-PRODUCT_PACKAGES += \
-    libgpsshim
 
 # Stagefright FFMPEG plugin
 PRODUCT_PACKAGES += \
@@ -244,7 +151,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     media.sf.omx-plugin=libffmpeg_omx.so \
     media.sf.extractor-plugin=libffmpeg_extractor.so
 
-# Stagefright SPRD
+# Stagefright SPRD & SC8830 HALs/daemons
 PRODUCT_PACKAGES += \
     libstagefright_sprd_h264dec \
     libstagefright_sprd_h264enc \
@@ -254,12 +161,9 @@ PRODUCT_PACKAGES += \
     libstagefright_sprd_vpxdec \
     libstagefright_sprd_soft_h264dec \
     libstagefright_sprd_soft_mpeg4dec \
-    libstagefrighthw
-
-PRODUCT_PACKAGES += \
+    libstagefrighthw \
     batterysrv \
     calibration_init \
-    camera.sc8830 \
     power.sc8830 \
     libcamoem \
     lights.sc8830 \
@@ -304,40 +208,19 @@ PRODUCT_PACKAGES += \
     engpc \
     hcidump \
     libbt-vendor \
-    librilutils \
     libbm \
-    libGLES_mali.so \
-    libsecnativefeature \
-    libsecril-client \
-    libreference-ril \
-    rild \
-    libril
+    libsecnativefeature
 
-# RIL
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/ril/vendor/libsec-ril.so:system/lib/libsec-ril.so \
-    $(LOCAL_PATH)/ril/vendor/libsec-ril-dsds.so:system/lib/libsec-ril-dsds.so
-
+# Storage & Wi-Fi
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.telephony.ril_class=SlteRIL
-
-# Storage
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.sdcardfs.enable=true
-
-# Wifi
-PRODUCT_PROPERTY_OVERRIDES += \
+    ro.sdcardfs.enable=true \
     wifi.interface=wlan0
 
 # Default props
 ADDITIONAL_DEFAULT_PROPERTIES += \
-    telephony.lteOnCdmaDevice=0 \
     persist.radio.apm_sim_not_pwdn=1 \
-    rild.libpath=/system/lib/libsec-ril.so \
-    rild.libpath2=/system/lib/libsec-ril-dsds.so \
     persist.security.ams.enforcing=3
 
-# We have enough storage space to hold precise GC data
 PRODUCT_TAGS += dalvik.gc.type-precise
 
 # Dalvik heap config
@@ -351,4 +234,3 @@ else
     PRODUCT_COPY_FILES += \
         $(LOCAL_KERNEL):kernel
 endif
-

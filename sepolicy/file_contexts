@@ -25,8 +25,6 @@
 /dev/sprd_vpp           u:object_r:video_device:s0
 /dev/sprd_jpg           u:object_r:graphics_device:s0
 
-/dev/sdiag_lte          u:object_r:slog_device:s0
-/dev/slog_lte           u:object_r:slog_device:s0
 
 /dev/slog_w             u:object_r:slog_device:s0
 /dev/iq_mem             u:object_r:slog_device:s0
@@ -42,12 +40,9 @@
 /dev/socket/srtserver    u:object_r:srt_socket:s0
 
 /dev/stty_td[0-9]*       u:object_r:tty_device:s0
-/dev/stty_lte[0-9]*      u:object_r:tty_device:s0
 
 /dev/rfkill              u:object_r:rfkill_device:s0
-/dev/pn547               u:object_r:nfc_device:s0
 
-/dev/Trout_FM            u:object_r:audio_device:s0
 /dev/pipe                u:object_r:audio_device:s0
 /dev/block/mmcblk0p[0-9]* u:object_r:mmcblk_device:s0
 /dev/block/mmcblk0boot0  u:object_r:mmcblk_device:s0
@@ -66,10 +61,8 @@
 /dev/sprd_efuse_otp      u:object_r:efuse_device:s0
 /dev/slog_wcn            u:object_r:slog_device:s0
 /dev/sprd_bm             u:object_r:bm_device:s0
-/dev/fm                  u:object_r:fm_device:s0
 /dev/spipe_wcn[0-9]*     u:object_r:spipe_device:s0
 /dev/spipe_w[0-9]*       u:object_r:spipe_device:s0
-/dev/spipe_lte[0-9]*     u:object_r:spipe_device:s0
 /dev/power_ctl       u:object_r:wcn_device:s0
 /dev/download        u:object_r:wcn_device:s0
 
@@ -90,7 +83,6 @@
 /dev/slog_gnss           u:object_r:slog_device:s0
 /dev/cgxdrv          u:object_r:gps_device:s0
 /dev/ttyV0           u:object_r:gps_device:s0
-/dev/spipe_lte9      u:object_r:modemdriver_vpad_device:s0
 
 #############################
 # System files
@@ -171,8 +163,6 @@
 # GNSS
 /data/gnss(/.*)? u:object_r:gnss_file:s0
 
-# nfc
-/data/nfc(/.*)? u:object_r:nfc_data_file:s0
 
 # pers_data
 /persdata/absolute(/.*)? u:object_r:abt_pers_data_file:s0
