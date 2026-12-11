@@ -3,3 +3,10 @@ allow netd netd:capability { net_bind_service sys_module };
 allow netd init:socket { read write };
 
 allow netd init:tcp_socket { read write getopt setopt };
+
+# SoftapController socket & dhcp directory access
+allow netd wifi_data_file:dir create_dir_perms;
+allow netd dhcp_data_file:dir { search getattr setattr };
+allow netd wpa_socket:dir rw_dir_perms;
+allow netd system_wpa_socket:sock_file write;
+allow netd hostapd:unix_dgram_socket sendto;

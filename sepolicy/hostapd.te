@@ -6,3 +6,6 @@ allow hostapd system_wpa_socket:sock_file create_file_perms;
 allow hostapd system_server:unix_dgram_socket sendto;
 #allow hostapd system_wpa_socket:sock_file { read write };
 allow hostapd wifi_data_file:file create;
+
+# Wi-Fi Hotspot rfkill state check
+allow hostapd rfkill_device:chr_file r_file_perms;
